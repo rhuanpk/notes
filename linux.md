@@ -842,14 +842,6 @@ Ao alterar parâmetros, para aplicar de imediato ao invés de esperar reiniciar 
 [sudo] sysctl --system
 ```
 
-### `last`
-
-Lista o histórico de *logins* no *host*:
-
-```sh
-last [--fulltimes] [--ip] [--limit <count>] [--system]
-```
-
 ### `passwd`
 
 *Parâmetros usados:*
