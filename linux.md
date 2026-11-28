@@ -4687,7 +4687,7 @@ Configurações do SSH (*client & sever*) no sistema.
 - `<count>`: Inteiro de quantidade de vezes
 - `<type>`: Tipo da chave ou algoritmo
 
-#### Arquivos e Pastas
+#### Arquivos & Pastas
 
 Arquivos de coniguração:
 
@@ -4714,7 +4714,7 @@ Arquivos de identificação:
 - `known_hosts`: Servidores que o *client* (usuário) aceitou como confiaveis na hora de estabelecer/solicitar conexão com um servidor. Ele envia seu *fingerprint* para que o *client* possa validar que está se conectando com o destino correto
 - `authorized_keys`: Clientes que o usuário aceitou como confiaveis para se conectar. Caso o *server* estiver cofigurado para aceitar apenas conexões via chave, somente os clientes que tiverem suas chaves públicas adicionadas neste arquivo, as conexões serão bem-sucedidos
 
-#### Segurança e Privacidade
+#### Segurança & Privacidade
 
 Nos arquivos de configuração para o servidor/*daemon*/`sshd`:
 
