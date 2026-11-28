@@ -83,6 +83,43 @@ su [-] <user> [<args>]
 
 - Caso queira executar comandos em múltiplas linhas (*heredoc*), não é possível, utilize *line breaks* (`\` no final da linha)
 
+### `last`
+
+*Parâmetros usados:*
+
+- `<user>`: Nome do usuário de *login*
+- `<lines>`: Contagem de linhas
+
+Lista o histórico de *login*:
+
+```sh
+last
+```
+
+Filtra o histórico pelo usuário:
+
+```sh
+last <user>
+```
+
+Filtra o histórico pelo usuário:
+
+```sh
+last -n <lines>
+```
+
+Mostra data no formato completo:
+
+```sh
+last -F
+```
+
+Mostra os IPs de forma clara:
+
+```sh
+last -i
+```
+
 ### `id`
 
 *Parâmetros usados:*
