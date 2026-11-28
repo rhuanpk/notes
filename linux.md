@@ -4387,30 +4387,24 @@ Liberar apenas comandos específicos (via *sudoers*):
 - `<user>`: Nome do usuário
 - `<group>`: Nome do grupo
 
-Adicionar **usuário** (*mod*):
+**Adicionar** usuário (*debian*):
 
 ```sh
 adduser [<options>] <user>
 ```
 
-Adicionar **usuário** (*vanilla*):
+**Adicionar** usuário (*vanilla*):
 
-1. Cria o usuário (e seus grupos):
+1. Crie o usuário (e seus grupos):
 	```
 	useradd -m [-G <group>[,...]] <user>
 	```
-1. Define a senha do novo usuário
+1. Defina a senha do novo usuário
 	```
 	passwd <user>
 	```
 
-Remover usuário (*mod*):
-
-```sh
-deluser [<options>] <user>
-```
-
-Adicionar usuário à um ou muitos grupos:
+**Adicionar** usuário à um ou muitos grupos:
 
 ```sh
 usermod -aG <group>[,...] <user>
@@ -4420,7 +4414,13 @@ usermod -aG <group>[,...] <user>
 
 - Omitindo a flag `-a`, você deixará o usuário somente com os grupos especificados e todos os outros grupos serão removidos
 
-Remover usuário de um grupo:
+**Remover** usuário (*mod*):
+
+```sh
+deluser [<options>] <user>
+```
+
+**Remover** usuário de um grupo:
 
 ```sh
 gpasswd -d <user> <group>
