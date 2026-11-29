@@ -1721,10 +1721,54 @@ sed "$(wc -l < file.txt)d" /path/file.txt
 
 ### `find`
 
+O comando `find` é composto basicamente por **globais** (opções), **caminhos** e **expressões**. As expressões são compostas por **opções**, **operadores**, **testes** e **ações**.
+
+Respectivamente as opções globais afetam todo o comando, então devem vir antes dos caminhos. Os caminhos são os lugares (diretórios) aonde o `find` fará a busca dos arquivos e pastas, então são os "primeiros" a serem declarados. Dado os caminhos especificados, utilizamos expressões para filtrar ou executar algo com o que foi buscado.
+
+Uma expressão é o conjunto de todos ou alguns ou somente um dos elementos mencionados. As opções são instruções que mudam os testes e ações a seguir, portanto, devem ser posicionadas antes. Os testes são expressões que avaliam e filtram o resultado buscado que é repassado para a ação, ou seja, vem entre a opção e a ação. Já os operadores podem escopar, inverter a lógica, requerer ou optar os testes e devem ser usados em conjunto. Por fim, dado o resultado filtrado (ou não) por um teste, a ação executa algo com o dado recebido. É extramente importante ressaltar que as ações são referente ao seu teste anterior direto, ou seja, é uma ação para cada teste exclusivo, por tanto, podemos ter uma ação a cada teste (mesmo que estejam sendo conectados via operadores lógicos) e se quisermos uma ação para um conjunto de testes, esta deve estar precedidade de um operador de agrupamento contendo todos os testes desejados.
+
+Opções devem ser especificadas antes de outra expressão:
+
+- `-maxdepth <level>`: Limita a profundidade de busca no especificado
+- `-mindepth <level>`: Ignora níveis menores que o especificado
+- `-depth`: Processa o conteúdo do diretório antes do próprio diretório (incompatível com `-prune`)
+- `-xdev`: Não atravessa outros sistemas de arquivos
+- `-L`: Segue *links* simbólicos
+
+Operadores devem estar entre, antes ou envolver os testes (e caso não especificado, `-and` é o padrão):
+
+- `( <expr> )`: Operador de agrupamento
+- `-not` ou `!`: Operador de negação
+- `-and` ou `-a`: Operador lógico (`&&`)
+- `-or` ou `-o`: Operador lógico (`||`)
+- `<expr>,<expr>`: Operador de lista
+
+Testes fazem a filtragem dos caminhos buscados (e os que buscam por *pattern* tem suas versões *case-insensitive*):
+
+- `-name <pattern>`: Casa com o **nome** do arquivo/pasta (`basename`)
+- `-path <pattern>`: Casa com o **caminho absoluto** do arquivo/pasta
+- `-regex <expr>`: Casa com o RegEx sobre o **caminho absoluto** do arquivo/pasta
+- `-type {f|d|l}`: Avalia se o alvo é um arquivo, pasta ou *link* simbólico (respectivamente)
+- `-size {+|-}<size>{K|M|G}`: Avalia se o alvo é maior ou menor que o tamanho especificado
+- `-mtime {+|-}<days>`: Avalia se o alvo foi modificado a menos ou a mais dos dias especificados
+- `-mmin {+|-}<minutes>`: Mesmo que `-mtime` só que para minutos
+- `-empty`: Avalia se o alvo é vazio
+
+Ações executam o designado dado os caminhos buscados passados para ela:
+
+- `-print`: Imprime o caminho, e apesar de ser o comporamento padrão, é recomendado que sempre esteja explícito
+- `-print0`: O delimitador de saída (o que separa cada caminho buscado) é nulo (`\0`/`\x00`), ideal para caminhos com espaços
+- `-delete`: Remove o alvo encontrado
+- `-exec <command> {} \;`: Executa o comando **uma vez por resultado** e `{}` é substituído pelo caminho
+- `-exec <command> {} +;`: Executa o comando **apenas uma vez** catenando o nome de todos os caminhos
+- `-ok <command> {} \;`: Mesmo que `-exec \;`, mas pede confirmação
+- `-ok <command> {} +;`: Mesmo que `-exec +;`, mas pede confirmação
+- `-prune`: Não continua descendo no diretório casado (via `-name` ou `-path`)
+
 Sintaxe base:
 
 ```sh
-find /path/folder -name file.txt
+find [<global>[ ...]] [<path>[ ...]] [<expr>]
 ```
 
 Limitando a recursividade:
