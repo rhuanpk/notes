@@ -352,6 +352,22 @@ Criando um *virtual disk* (VD):
 1. `cd /mnt/ && touch file.txt; cd -`
 1. `umount /mnt`
 
+Testar velocidade de gravação de um dispositivo (pela partição):
+
+```sh
+dd if=/dev/zero of=/mnt/test.dat bs=1M count=500 oflag=direct status=progress
+```
+
+Testar velocidade de leitura de um dispositivo (pela partição):
+
+```sh
+dd if=/mnt/test.dat of=/dev/null bs=1M iflag=direct status=progress
+```
+
+*OBSERVAÇÕES:*
+
+- No comando `dd`, as unidades de medida `K`, `M`, `G` e etc são **base 2** (1024), já as `KB`, `MB`, `GB` e etc são **base 10** (1000)
+
 ### `fdisk`
 
 *Parâmetros usados:*
