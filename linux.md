@@ -579,6 +579,17 @@ Saber o tipo de conexão do disco:
 lsblk -do NAME,TRAN
 ```
 
+Saber o tamanho total do disco:
+
+1. Pegar o tamanho do disco em *bytes*
+    ```sh
+    lsblk -bdo NAME,MODEL,SIZE
+    ```
+1. Converter de *bytes* para `GB` (não `GiB`)
+    ```sh
+    bc <<< '<bytes>/(1000^3)'
+    ```
+
 Informações gerais e úteis:
 
 ```sh
