@@ -456,7 +456,7 @@ Formatar **fat32**:
 - `-n`: Adiciona *label* na formatação
 
 ```sh
-[sudo] mkfs.fat -F 32 [-n <label>] /dev/sdXY
+[sudo] mkfs.vfat -F 32 [-n <label>] /dev/sdXY
 ```
 
 Formatar **ext4**:
