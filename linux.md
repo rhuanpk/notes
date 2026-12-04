@@ -328,19 +328,19 @@ mokutil --sb-state
 Criar pendrive "bootavel":
 
 ```sh
-[sudo] dd if=/path/image.iso of=/dev/sdX bs=32M conv=fsync status=progress
+[sudo] dd if=/path/image.iso of=/dev/sdX bs=8M conv=fsync status=progress
 ```
 
 Criar pendrive "bootavel" (ISO compactada):
 
 ```sh
-gzip -dc /path/image.iso.gz | [sudo] dd of=/dev/sdX bs=32M conv=fsync status=progress
+gzip -dc /path/image.iso.gz | [sudo] dd of=/dev/sdX bs=8M conv=fsync status=progress
 ```
 
 Criar *backup* de partição/HD:
 
 ```sh
-[sudo] dd if=/dev/sdX[Y] of=/tmp/backup.hd bs=32M
+[sudo] dd if=/dev/sdX[Y] of=/tmp/backup.hd bs=8M
 ```
 
 Criando um *virtual disk* (VD):
