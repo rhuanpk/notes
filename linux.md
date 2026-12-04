@@ -1374,6 +1374,7 @@ unzip -l /path/archive.zip
 
 - `-d`: Para descompactar arquivo
 - `-k`: Descompacta o arquivo mantendo o compactado original
+- `-c`: Escreve na saída padrão (*STDOUT*)
 - `-v`: Modo verboso (imprime o processamento)
 
 Compactar:
@@ -1385,7 +1386,7 @@ gzip /path/file.txt
 Descompactar:
 
 ```sh
-gzip -d [-kv] /path/file.txt.gz
+gzip -d [-kv] [-cv] /path/file.txt.gz
 ```
 
 ### `xz`
