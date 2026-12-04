@@ -305,7 +305,7 @@ Programas necessários:
 Mesclar arquivos MP4 (depois é necessário converter de volta para MP4):
 
 ```sh
-mkvmerge -o final.mp4 video0.mp4 \+ video1.mp4
+mkvmerge -o final.mp4 video_1.mp4 \+ video_2.mp4
 ```
 
 ## `pdftoppm`

@@ -2010,6 +2010,55 @@ XML:
 curl [-H 'content-type: application/xml'] -d '<root><element>value</element></root>' <url>
 ```
 
+### `aria2c`
+
+O `aria2c` é um cliente de BitTorrent. O BitTorrent é um protocolo de comunicação P2P.
+
+- *Swarm*: Nome dado ao grupo de todas as pessoas que estão atualmente baixando ou compartilhando o Torrent
+- *Leechers* (*Peers*): Usuários que ainda não possuem 100% do recurso e estão ativamente baixando enquanto emviam as partes que já possuem
+- *Seeders*: Usuário que já possuem 100% do recurso e mantem o cliente aberto exclusivamente para enviar partes aos *Leechers*
+- *Trackers*: Sistema que faz o roteamento e conexão dos usuários no *Swarm*
+
+Recursos que são disponibilizados sob este protocolo, não tem um servidor principal no qual está hospedado, o recurso é dividido em pedaços e uma ferramenta tradicional como Wget ou cURL não faz seu *download* diretamente. Ao iniciar o *downlaod*, o cliente conecta você numa rede interna aonde todos presentes estão baixando o mesmo recurso. Cada *host* na rede possue um pedaço do recurso e disponibiliza esse pedaço para os outros fazerem o *download*. Quando você faz o *download* de um pedaço, você passa a também servir este pedaço para os outros *hosts* da rede.
+
+*Parâmetros usados:*
+
+- `<path>`: Caminho para arquivo ou pasta
+- `<count>`: Valor numérico inteiro
+- `<ratio>`: Valor em proporção
+
+*Opções usadas:*
+
+- `-d <path>`: Informa a pasta aonde os *downloads* serão salvos
+- `-i <path>`: Informa o arquivo com *links* magnéticos ou caminho de arquivos Torrent
+- `-j <count>`: Define a quantidade de *downloads* simultâneos (*default:* `5`)
+- `--seed-time=0`: Desabilita a semeadura depois do *download*
+- `--seed-ratio=<ratio>`: Define a proporção de semeadura referente a quantidade baixada (*default:* `1.0`)
+
+Programas necessários:
+
+```sh
+[sudo] apt install aria2
+```
+
+Baixar torrent via *link* magnético:
+
+```sh
+aria2c [<options>] <link>
+```
+
+Baixar torrent via arquivo Torrent:
+
+```sh
+aria2c [<options>] /path/file.torrent
+```
+
+*OBSERVAÇÕES:*
+
+- Você pode passar múltiplos download de uma única vez na linha de comando
+- É possível passar *links* magnéticos e arquivos Torrent ao mesmo tempo
+- O comando também possuí arquivo de configuração (parâmetros) local do usuário (`~/.aria2/aria2.conf`)
+
 ### `ufw`
 
 Programas necessários:
