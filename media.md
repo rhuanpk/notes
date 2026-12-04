@@ -36,6 +36,32 @@ ffmpeg -i /path/video.mkv -codec copy /path/video.mp4
 ffmpeg -i /path/video.mp4 /path/image.gif
 ```
 
+## `ffprobe`
+
+*Parâmetros usados:*
+
+- `<path>`: Caminho para arquivo no sistema
+
+Programas necessários:
+
+```sh
+[sudo] apt install ffmpeg
+```
+
+Saber a resolução atual do vídeo e seus multiplicadores:
+
+```sh
+vid='<path>' # change this to the path of your video
+xes='2 3 4 5 6 7 8'
+res="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$vid")"
+w="${res%x*}"; h="${res#*x}"
+
+echo "res x1: $res"
+for x in $xes; do
+    bc <<< "print \"res x$x: \", $w*$x, \"x\", $h*$x, \"\n\""
+done
+```
+
 ## `imgp`
 
 Nomenclatura de `HxV`:
