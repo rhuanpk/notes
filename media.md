@@ -426,6 +426,31 @@ find /path/videos -not -path '*/videos' | parallel -j<jobs> 'ffmpeg -i {} -c:v l
 
 - Para um bom equilíbrio de paralelismo em um processamento individual de vídeo, utilize um proporção de 50% até 75% de *tiles* em relação a quantidade de *threads* (*e.g.* `-threads 12 -tiles 6`, `-threads 12 -tiles -9`)
 
+## *Video2X*
+
+*Parâmetros usados:*
+
+- `<scale>`: Escala multiplicada automaticamente (para duplicar a resolução (x2), `2`, para quadruplicar (x4) `4`)
+- `<width>`: Largura da resolução (em *pixels*)
+- `<heigth>`: Altura da resolução (em *pixels*)
+
+Fazer *upscaling* em vídeo via RealESRGAN:
+
+```sh
+video2x -i input.mp4 -o output.mp4 -p realesrgan -s <scale> --realesrgan-model realesr-animevideov3
+```
+
+Fazer *upscaling* em vídeo via `libplacebo` & Anime4Kv4 Mode A+A:
+
+```sh
+video2x -i input.mp4 -o output.mp4 -w <width> -h <height> -p libplacebo --libplacebo-shader anime4k-v4-a+a
+```
+
+*LINKS:*
+
+- [Homepage](https://github.com/k4yt3x/video2x)
+- [Documentation](https://docs.video2x.org/index.html)
+
 ## *ImageMagick*
 
 Programas necessários:
