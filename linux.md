@@ -1256,14 +1256,14 @@ echo /foo/bar/xpto.any | parallel "echo '{} | {.} | {/} | {//} | {/.}'"
 - `-t`: Para listagem de arquivos `.tar*`
 - `-v`: Modo verboso (imprime o processamento)
 - `-f <path>`: Especifica o arquivo `.tar*`
-- `-C <folder>`: Descompacta dentro da pasta especificada
+- `-C <folder>`: Especifica o diretório de trabalho da operação (executa o comando dentro da pasta)
 
 #### `.tar`
 
 Simplesmente compactar muitos arquivos (sem compressão?):
 
 ```sh
-tar -cf archive.tar -C /path/parent folder/
+tar -cf archive.tar -C /path/parent/ folder/
 ```
 
 Checando o progresso:
@@ -1284,7 +1284,7 @@ tar -zcvf archive.tar.gz /path/file.txt /path/folder/
 Descompactar de `.tar.gz`:
 
 ```sh
-tar [-C /path/decompress/] -zxvf /path/archive.tar.gz
+tar -zxvf [-C /path/decompress/] /path/archive.tar.gz
 ```
 
 #### `.tar.xz`
@@ -1298,7 +1298,7 @@ tar -cvf archive.tar.gz /path/file.txt /path/folder/
 Descompactar de `.(tar|tbz2).(xz|bz2)`:
 
 ```sh
-tar [-C /path/decompress/] -xvf /path/archive.tar.xz
+tar -xvf [-C /path/decompress/] /path/archive.tar.xz
 ```
 
 #### `.tar.\*`
