@@ -1301,7 +1301,7 @@ Descompactar de `.(tar|tbz2).(xz|bz2)`:
 tar -xvf [-C /path/decompress/] /path/archive.tar.xz
 ```
 
-#### `.tar.\*`
+#### `.tar.*`
 
 Ver conteúdo de `.tar.*`:
 
