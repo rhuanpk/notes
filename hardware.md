@@ -33,6 +33,22 @@ acpi --battery
 - `X`: Letra do disco
 - `N`: Número do NVMe
 
+*Opções usadas:*
+
+- <details>
+    <summary><code>-d &lt;type&gt;</code>: Tipo do dispositivo</summary>
+
+    - `sat`: USB-SATA (SAT)
+    - `sat,12`: SAT (12 *bytes*)
+    - `sat,16`: SAT (16 *bytes*)
+    - `usbjmicron`: JMicron USB-SATA
+    - `usbcypress`: Cypress USB-PATA
+    - `usbprolific`: Prolific USB-SATA
+    - `usbsunplus`: Sunplus USB-SATA
+    - `sntjmicron`: JMicron USB-NVMe
+    - `sntrealtek`: Realtek USB-NVMe
+</details>
+
 Programas necessários:
 
 ```sh
@@ -99,6 +115,7 @@ Pegar informações relevantes sobre **NVMe**:
 *OBSERVAÇÕES:*
 
 - Para as informações relacionadas a nível de saúde do dispositivo, usar a coluna `VALUE`, qualquer outras informações (como contagem de erros) e etc, usar a coluna `RAW_VALUE`
+- Caso o *drive* esteja conectado via *case* externa, talvez seja necessário especificar o tipo do dispositivo, nesse caso, se os comandos falharem por tipo incompatível, use `sat,12`
 
 ## `fio`
 
@@ -331,7 +348,7 @@ fio --output-format=<type> [--output /path/log.<type>] <job>
 
 Anotações gerais sobre resolução de problemas relacionados ao *hardware*.
 
-### *Pendrive Fake Size*
+### *Drive Fake Size*
 
 *Parâmetros usados:*
 
