@@ -2,6 +2,20 @@
 
 Anotações gerais sobre Mídia: programas e configurações.
 
+## `exiftool`
+
+Programas necessários:
+
+```sh
+[sudo] apt install libimage-exiftool-perl
+```
+
+Extrair o valor *raw* de um metadado:
+
+```sh
+exiftool -t -S -<metadata> file.txt
+```
+
 ## `ffmpeg`
 
 *Parâmetros usados:*
