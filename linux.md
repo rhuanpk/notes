@@ -904,6 +904,7 @@ Desbloquear a senha de um usuário:
 - Simplesmente limpar a senha do usuário o fara ficar sem senha, ou seja, ele ficará sem este meio de autenticação, *e.g.* se tentar "logar" na conta do usuário, não pedirá a senha
 - Bloquear e desbloquear a senha de uma usuário implica somente na senha do mesmo, ou seja, caso bloqueamos a senha de um usuário, ele poderá fazer login por outro meio (algum tipo de chave por exemplo)
 - Caso queira bloquear/desativar a conta do usuário, poderá limpar a sua senha (`-d`) e depois bloquea-la (`-l`), após isso, só podera "logar" pelo usuário de forma direta criando uma nova senha para o mesmo
+- Para liberar a criação ou alteração de senha fraca ou de senha com nome de usuário, altere o arquivo `/etc/security/pwquality.conf`, definindo `0` para os parâmetros `dictcheck`, `minlen`, `minclass`, `*credit`, `difok`, `maxrepeat` e `usercheck`. Se quiser que a ação não seja bloqueando e seja apenas avisos, altere `enforcing`
 
 ### `pwgen`
 
