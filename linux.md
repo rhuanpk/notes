@@ -1850,7 +1850,9 @@ find ~/ -name file.txt -print -quit
 
 *OBSERVAÇÕES:*
 
-- Pastas para a opção `-path` não pode contem `/` no final
+- Passe as opções de exclusão e inclusão primeiro para que as próximas ações não tenham comportamentos inesperados
+- Caso esteja utilizando a ação `-delete`, use `-not -path` no lugar de `-path -prune`
+- Pastas para a opção `-path`, não podem conter `/` no final
 - Para qualquer tipo de *match pattern* (inclusive para diretórios), é aceito *wildcards* (*e.g.* `find ~/ \( -path '*/folder' -o -path '*/.folder' \) -prune -o -name '*f?le*'`)
 - Utilizando `\;` para finalizar o `find`, fará com que cada ocorrência seja um novo comando, porém, com `\+`, fará a concatenação (*e.g.* `<command> <arg1> <arg2> ...`)
 
