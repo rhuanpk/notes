@@ -224,3 +224,20 @@ Comandos base:
 *OBSERVAÇÕES:*
 
 - O parâmetro `<key>` dos comandos `get` e `set` podem ser encontradas pelo comando `aws configure [get|set] help`
+
+## VSCode
+
+Sugestão de exclusão de arquivos que o VSCode deve ler (colocar nas configurações do usuário):
+
+```json
+"files.watcherExclude": {
+    ".git/objects/**": true,
+    ".git/subtree-cache/**": true,
+    ".hg/store/**": true,
+    "node_modules/*/**": true,
+    "*/.git/objects/**": true,
+    "*/.git/subtree-cache/**": true,
+    "*/.hg/store/**": true,
+    "*/node_modules/*/**": true
+}
+```
